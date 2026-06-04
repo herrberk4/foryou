@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Senin İçin ❤️</title>
+
+<style>
+*{
+  box-sizing:border-box;
+}
+
+body{
+  margin:0;
+  min-height:100vh;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  font-family:"Segoe UI", Arial, sans-serif;
+  color:white;
+  background:linear-gradient(135deg,#ffbfd1 0%,#ff6f9d 45%,#c2185b 100%);
+}
+
+h1{
+  margin:0 20px 18px;
+  font-size:clamp(34px,7vw,72px);
+  text-shadow:0 5px 20px rgba(110,0,45,.45);
+  z-index:5;
+}
+
+#countdown{
+  margin:0 20px;
+  font-size:clamp(28px,6vw,58px);
+  font-weight:900;
+  line-height:1.45;
+  text-shadow:0 6px 22px rgba(100,0,40,.5);
+  z-index:5;
+}
+
+#message{
+  display:none;
+  margin:20px;
+  padding:20px;
+  width:min(900px,90vw);
+  max-height:75vh;
+  overflow-y:auto;
+  white-space:pre-line;
+  font-size:clamp(18px,2.5vw,28px);
+  font-weight:800;
+  line-height:1.7;
+  text-align:left;
+  text-shadow:0 6px 24px rgba(95,0,40,.55);
+  z-index:5;
+  animation:messageReveal 1.3s ease both;
+  background:rgba(255,255,255,.12);
+  backdrop-filter:blur(6px);
+  border-radius:20px;
+}
+
+#message::-webkit-scrollbar{
+  width:8px;
+}
+
+#message::-webkit-scrollbar-thumb{
+  background:rgba(255,255,255,.45);
+  border-radius:20px;
+}
+
+#message::-webkit-scrollbar-track{
+  background:rgba(255,255,255,.12);
+  border-radius:20px;
+}
+
+@keyframes messageReveal{
+  from{
+    opacity:0;
+    transform:translateY(28px) scale(.96);
+    filter:blur(8px);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0) scale(1);
+    filter:blur(0);
+  }
+}
+
+.heartBubble{
+  position:fixed;
+  bottom:-100px;
+  z-index:3;
+  pointer-events:none;
+  opacity:1;
+  animation:heartFloat linear forwards;
+  filter:drop-shadow(0 10px 12px rgba(95,0,40,.34));
+}
+
+.heartShape{
+  width:100%;
+  height:100%;
+  position:relative;
+  transform:rotate(-45deg);
+  background:
+    radial-gradient(circle at 32% 28%, rgba(255,255,255,.92) 0 9%, transparent 10%),
+    linear-gradient(135deg,#ff9fba 0%,#ff336d 55%,#b0003d 100%);
+  border-radius:12px 12px 8px 8px;
+  box-shadow:
+    inset -5px -7px 10px rgba(100,0,40,.22),
+    inset 5px 6px 11px rgba(255,255,255,.3),
+    0 0 13px rgba(255,80,130,.26);
+}
+
+.heartShape::before,
+.heartShape::after{
+  content:"";
+  position:absolute;
+  width:100%;
+  height:100%;
+  border-radius:50%;
+  background:
+    radial-gradient(circle at 32% 28%, rgba(255,255,255,.92) 0 9%, transparent 10%),
+    linear-gradient(135deg,#ff9fba 0%,#ff336d 55%,#b0003d 100%);
+}
+
+.heartShape::before{
+  top:-50%;
+  left:0;
+}
+
+.heartShape::after{
+  left:50%;
+  top:0;
+}
+
+@keyframes heartFloat{
+  0%{
+    transform:translate3d(0,0,0) scale(.75) rotate(var(--rotateStart));
+    opacity:0;
+  }
+  7%{
+    opacity:1;
+  }
+  88%{
+    opacity:1;
+  }
+  100%{
+    transform:translate3d(var(--drift),-125vh,0) scale(1.25) rotate(var(--rotateEnd));
+    opacity:1;
+  }
+}
+
+.petal{
+  position:fixed;
+  top:-60px;
+  z-index:8;
+  pointer-events:none;
+  background:
+    radial-gradient(circle at 35% 28%, rgba(255,255,255,.58), transparent 22%),
+    linear-gradient(145deg,#ff9aaa,#e62458 60%,#9f1239);
+  border-radius:70% 15% 70% 15%;
+  animation:petalFall linear forwards;
+  filter:drop-shadow(0 8px 9px rgba(85,0,30,.24));
+}
+
+@keyframes petalFall{
+  0%{
+    transform:translate3d(0,0,0) rotate(0deg);
+    opacity:0;
+  }
+  8%{
+    opacity:1;
+  }
+  100%{
+    transform:translate3d(var(--sway),112vh,0) rotate(var(--spin));
+    opacity:0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<h1>FOR YOU</h1>
+
+<div id="countdown"></div>
+
+<div id="message">
+  bu charmı ilk gördüğümde aklıma biz geldik
+rengarenk balonlar bana hayalleri,umudu ve insanı hiç bilmediği güzel yerlere taşıyan cesareti hatırlattı küçük ev ise ait olmayı,huzuru ve insanın kalbinin gerçekten ev gibi hissettiği yeri... 
+
+seninle birlikte olduğumzdan beri,hayatın sadece yaşanacak günlerden ibaret olmadığını
+aynı zamanda paylaşılacak anılar
+kurulacak hayaller ve birlikte çıkılcak maceralar olduğunu daha çok hissediyorum.
+bu yüzden bu charm benim için sadece bir ev ve balonlardan oluşmuyor. 
+BİZİM HİKAYEMİZİ ANLATIYOR 
+
+hayat bazen bizi beklemediğimiz yollara çıkarıyor  bazen de hiç planlamadığımız bir anda karşımıza biri çıkıyor,bütün sıradan günlere renk katıyor,geleceği daha heyecan verici gösteriyor. sen de benim için tam olarak böyle birisin 
+
+dilerim ki bundan sonra kuracağımız her hayal,bizi biraz daha yükseğe taşıyan bu balonlar gibi olsun. merakımızı hiç kaybetmeyelim 
+yeni yerler görelim  
+yeni anılar biriktirelim 
+birlikte gülelim 
+birlikte büyüyelim hayatın önümüze çıkaracağı her yeni başlangıcı el ele karşılayalım.
+ 
+bu ev bana şunu hatırlatıyor ev bazen dört duvar değildir. ev, kendini güvende mutlu ve de ait hissettiğin kişidir. ben de senin yanında tam olarak bunu hissediyorum 
+
+önümüzde nasıl bir yol olduğunu çok iyi biliyorum ve o yolda umut, mutluluk, özgürlük, hayaller ve bolca macera olmasını istiyorum ve bunların hepsini seninle paylaşma fikri bile beni heyecanlandırıyor 
+
+bu yüzden senden küçük bir isteğim var mümkün olduğunca bunu bileğinden çıkarma.  her gördüğünde seni düşünen seninle yeni hayaller kuran ve yanında olmaktan mutlu olan birinin olduğunu hatırla 
+
+fiziken bir süre yanın da değilim ama kalben ruhen fikren zikren hep ama hep yanındayım bu küçük charm benim yerime bir süre fiziksel olarak sana eşlik etsin.taa ki 
+yanıma gelene kadar 
+ne zaman ona baksan 
+seni ne kadar sevdiğimi 
+seninle geçirdiğim zamanların benim için ne kadar değerli olduğunu ve birlikte yaşayacağımız daha nice güzel maceraların bizi beklediğini hatırla 
+
+Hayallerimiz büyük olsun 
+kalbimiz hafif olsun 
+umutlarımız hiç tükenmesin 
+ve hangi yöne savrulursak savrulalım, birbirimizin yanında kendimizi hep evimizde hissedelim.  
+M❤️
+
+</div>
+
+<audio id="bgMusic" loop preload="auto" autoplay>
+  <source src="river-flows-in-you.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const targetDate = new Date(Date.now() + 5000);
+let revealed = false;
+
+function updateCountdown(){
+  const now = new Date();
+  const diff = targetDate - now;
+
+  if(diff <= 0){
+    revealMessage();
+    return;
+  }
+
+  const days = Math.floor(diff/(1000*60*60*24));
+  const hours = Math.floor((diff/(1000*60*60))%24);
+  const minutes = Math.floor((diff/(1000*60))%60);
+  const seconds = Math.floor((diff/1000)%60);
+
+  document.getElementById("countdown").innerHTML =
+    `
+     ⏳ ${days} gün ${hours} saat ${minutes} dk ${seconds} sn`;
+}
+
+function revealMessage(){
+  if(revealed) return;
+  revealed = true;
+
+  document.getElementById("countdown").style.display="none";
+  document.getElementById("message").style.display="block";
+  rosePetalRain();
+}
+
+setInterval(updateCountdown,1000);
+updateCountdown();
+
+function createHeart(){
+  const wrap=document.createElement("div");
+  wrap.className="heartBubble";
+  wrap.style.left=Math.random()*100+"vw";
+  wrap.style.animationDuration=(8+Math.random()*7)+"s";
+  wrap.style.setProperty("--drift", (Math.random()*210-105)+"px");
+  wrap.style.setProperty("--rotateStart", (Math.random()*30-15)+"deg");
+  wrap.style.setProperty("--rotateEnd", (Math.random()*70-35)+"deg");
+  wrap.style.width=wrap.style.height=(32+Math.random()*42)+"px";
+
+  const heart=document.createElement("div");
+  heart.className="heartShape";
+  wrap.appendChild(heart);
+
+  document.body.appendChild(wrap);
+  setTimeout(()=>wrap.remove(),17000);
+}
+
+for(let i=0;i<38;i++){
+  setTimeout(createHeart, i*110);
+}
+
+setInterval(createHeart,175);
+
+function rosePetalRain(){
+  for(let i=0;i<95;i++){
+    setTimeout(()=>{
+      const p=document.createElement("div");
+      p.className="petal";
+      p.style.left=Math.random()*100+"vw";
+      p.style.animationDuration=(4+Math.random()*5)+"s";
+      p.style.setProperty("--sway",(Math.random()*280-140)+"px");
+      p.style.setProperty("--spin",(Math.random()*760-380)+"deg");
+      p.style.width=(16+Math.random()*18)+"px";
+      p.style.height=(24+Math.random()*24)+"px";
+      document.body.appendChild(p);
+      setTimeout(()=>p.remove(),9500);
+    }, i*55);
+  }
+}
+
+const audio = document.getElementById("bgMusic");
+
+async function startMusic(){
+  try{
+    audio.volume = 0.65;
+    await audio.play();
+  }catch(e){
+    console.log("Otomatik oynatma engellendi.");
+  }
+}
+
+window.addEventListener("load", startMusic);
+</script>
+
+</body>
+</html>
